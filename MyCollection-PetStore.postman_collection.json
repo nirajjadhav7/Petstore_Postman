@@ -1,0 +1,271 @@
+{
+  "info": {
+    "_postman_id": "11feaca9-66de-438d-8bbf-bba6eb24001d",
+    "name": "MyCollection - PetStore",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47162513"
+  },
+  "item": [
+    {
+      "name": "Create User",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var random = Math.floor((Math.random()*100)) ;\r",
+              "\r",
+              "var  random1 = \"John\"+Math.random().toString(30).substring(2);\r",
+              "\r",
+              "\r",
+              "pm.environment.set(\"Pet_Id\",random);\r",
+              "\r",
+              "pm.collectionVariables.set(\"Pet_username\",random1);\r",
+              "\r",
+              "pm.collectionVariables.set(\"Pet_firstName\",random1);\r",
+              "\r",
+              "pm.collectionVariables.set(\"Pet_lastName\",random1);\r",
+              "\r",
+              "pm.collectionVariables.set(\"Pet_email\",random1);\r",
+              "\r",
+              "pm.collectionVariables.set(\"Pet_password\",random1);\r",
+              "\r",
+              "pm.collectionVariables.set(\"Pet_phone\",random);\r",
+              "\r",
+              "pm.collectionVariables.set(\"Pet_Status\",0);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code verification\",()=>{\r",
+              "\r",
+              "pm.response.to.have.status(200);\r",
+              "})\r",
+              "\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"{{Pet_Id}}\",\r\n  \"username\": \"{{Pet_username}}\",\r\n  \"firstName\": \"{{Pet_firstName}}\",\r\n  \"lastName\": \"{{Pet_lastName}}\",\r\n  \"email\": \"{{Pet_email}}\",\r\n  \"password\": \"{{Pet_password}}\",\r\n  \"phone\": \"{{Pet_phone}}\",\r\n  \"userStatus\": \"{{Pet_Status}}\"\r\n  \r\n  }\r\n\r\n\r\n\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user"
+          ]
+        },
+        "description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://petstore.swagger.io/v2/user' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"id\": 1010,\r\n  \"username\": \"JOhn\",\r\n  \"firstName\": \"xyz\",\r\n  \"lastName\": \"string\",\r\n  \"email\": \"xyz@gmail.com\",\r\n  \"password\": \"string\",\r\n  \"phone\": \"123456789\",\r\n  \"userStatus\": 0\r\n}'"
+      },
+      "response": []
+    },
+    {
+      "name": "Get User By Name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code verification\",()=>{\r",
+              "\r",
+              "pm.response.to.have.status(200);\r",
+              "})\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user/{{Pet_username}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user",
+            "{{Pet_username}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update User By Name",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var random = Math.floor((Math.random()*100)) ;\r",
+              "\r",
+              "var  random1 = \"John\"+Math.random().toString(30).substring(2);\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "pm.collectionVariables.set(\"Pet_firstName\",random1);\r",
+              "\r",
+              "\r",
+              "pm.collectionVariables.set(\"Pet_phone\",\"2222222222\");\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code verification\",()=>{\r",
+              "\r",
+              "pm.response.to.have.status(200);\r",
+              "})\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": \"{{Pet_Id}}\",\r\n  \"username\": \"{{Pet_username}}\",\r\n  \"firstName\": \"{{Pet_firstName}}\",\r\n  \"lastName\": \"{{Pet_lastName}}\",\r\n  \"email\": \"{{Pet_email}}\",\r\n  \"password\": \"{{Pet_password}}\",\r\n  \"phone\": \"{{Pet_phone}}\",\r\n  \"userStatus\": \"{{Pet_Status}}\"\r\n  \r\n  }\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user/{{Pet_username}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user",
+            "{{Pet_username}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete User By Name",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "\r",
+              "pm.environment.unset(\"Pet_Id\");\r",
+              "\r",
+              "pm.collectionVariables.unset(\"Pet_username\")\r",
+              "pm.collectionVariables.unset(\"Pet_firstName\")\r",
+              "pm.collectionVariables.unset(\"Pet_lastName\")\r",
+              "pm.collectionVariables.unset(\"Pet_email\")\r",
+              "pm.collectionVariables.unset(\"Pet_password\");\r",
+              "pm.collectionVariables.unset(\"Pet_phone\")\r",
+              "pm.collectionVariables.unset(\"Pet_Status\");\r",
+              "\r",
+              "\r",
+              "pm.test(\"Status code verification\",()=>{\r",
+              "\r",
+              "pm.response.to.have.status(200);\r",
+              "})\r",
+              "\r",
+              "\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://petstore.swagger.io/v2/user/{{Pet_username}}",
+          "protocol": "https",
+          "host": [
+            "petstore",
+            "swagger",
+            "io"
+          ],
+          "path": [
+            "v2",
+            "user",
+            "{{Pet_username}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
